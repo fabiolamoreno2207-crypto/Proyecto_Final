@@ -1,0 +1,61 @@
+htmnl, body {
+	box-sizing: border-box;
+	width: 100%;
+}
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+
+.logo {
+	display: inline-block;
+}
+
+
+
+.main {
+	width: 100%;
+	padding: 50px;
+	margin: 0px;
+}
+
+.text {
+	height: 250px;
+}
+
+h1 {
+	color: red;
+}
+
+.center{
+	text-align: center;
+}
+
+.bg-primary {
+    background-color: #000 !important;
+}
+
+.btn-primary {
+    background-color: #000 !important;
+    border-color: #000 !important;
+    color: #fff !important;
+}
+
+.bg-verde-claro {
+   background-color: white;
+   border: 3px solid #87b344;
+   border-radius: 8px;
+}
+
+.bg-fondo-verde {
+   background-color: #87b344;
+
+}
+
+.btn-fondo-verde {
+   background-color: olivedrab;
+   color: white;
+
+}

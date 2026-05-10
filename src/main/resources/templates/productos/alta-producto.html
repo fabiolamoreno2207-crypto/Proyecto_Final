@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<div class="container-flruid">
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+
+    <main class="container text-center col-md-10 p-4 shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <h1 class="card-header"><strong><p th:text="${contenido}"></p></strong></h1>
+        <div class="card-body">
+
+            <form th:action="@{/productos/salvar-producto}" th:object="${producto}" method="post">
+                <div th:if="${#fields.hasErrors('*')}" class='alert alert-danger' role="alert">
+                    Verifique los siguientes errores
+                    <ul>
+                        <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+                    </ul>
+                </div>
+                <div class="row gx-5">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="sku">SKU</label>
+                            <input type="text"
+                                   th:class="${#fields.hasErrors('sku')}? 'form-control is-invalid':'form-control'"
+                                   id="sku" name="sku"
+                                   placeholder="Código SKU" required="required"
+                                   th:field="*{sku}">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text"
+                                   th:class="${#fields.hasErrors('nombre')}? 'form-control is-invalid':'form-control'"
+                                   id="nombre" name="nombre"
+                                   placeholder="Nombre del producto" required="required"
+                                   th:field="*{nombre}">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="serie">Serie</label>
+                            <input type="text"
+                                   th:class="${#fields.hasErrors('serie')}? 'form-control is-invalid':'form-control'"
+                                   id="serie" name="serie"
+                                   placeholder="Número de serie"
+                                   th:field="*{serie}">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicación</label>
+                            <input type="text"
+                                   th:class="${#fields.hasErrors('ubicacion')}? 'form-control is-invalid':'form-control'"
+                                   id="ubicacion" name="ubicacion"
+                                   placeholder="Ubicación en almacén"
+                                   th:field="*{ubicacion}">
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <br/>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+<div th:replace="~{plantillas/plantilla::paginaScripts}"></div>
+</body>
+</html>

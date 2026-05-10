@@ -1,0 +1,19 @@
+main {
+  height: 100%;
+  background: rgb(128,128,0); /* verde olivo básico */
+  background: linear-gradient(
+    135deg,
+    rgba(85,107,47,1) 7%,   /* verde olivo oscuro */
+    rgba(192,192,128,1) 100% /* verde olivo claro */
+  );
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  transition: 0.3s ease-in-out;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  letter-spacing: 1px;
+}

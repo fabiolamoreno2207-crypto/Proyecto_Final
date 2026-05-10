@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Proyecto Fabiola</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:fragment="navbar">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/index">Fixit</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown" sec:authorize="hasAnyRole('USER','ADMIN','CALLCENTER')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Clientes
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-start">
+                            <li><a class="dropdown-item" th:href="@{/clientes/lista-clientes}">Lista</a></li>
+                            <li><a class="dropdown-item" th:href="@{/clientes/ver-alta-cliente}">Alta</a></li>
+                            <li><a class="dropdown-item" th:href="@{/clientes/buscar-clientes-lista}">Modificar</a></li>
+                            <li><a class="dropdown-item" th:href="@{/clientes/eliminar-clientes-lista}">Eliminar</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="hasAnyRole('USER','ADMIN')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Productos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/productos/lista-productos}">Lista</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="hasAnyRole('USER','ADMIN')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Partes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/partes/lista-partes}">Lista</a></li>
+                            <li><a class="dropdown-item" th:href="@{/partes/ver-alta-parte}">Nuevo</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="hasAnyRole('USER','ADMIN', 'CALLCENTER')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Tickets
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/agregar-ticket/ver-agregar-ticket}">Agregar Ticket</a></li>
+                            <li><a class="dropdown-item" th:href="@{/agregar-ticket/ver-detalle-ticket}">Detalle de Tickets</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasAnyRole('USER','ADMIN')">
+                        <a class="nav-link" href="/reporte">Reportes</a>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="hasAnyRole('ADMIN')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Usuarios
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/usuarios/lista-usuarios}">Lista</a></li>
+                            <li><a class="dropdown-item" th:href="@{/usuarios/ver-alta-usuario}">Alta</a></li>
+                            <li><a class="dropdown-item" th:href="@{/usuarios/buscar-usuarios-lista}">Modificar</a></li>
+                            <li><a class="dropdown-item" th:href="@{/usuarios/eliminar-usuarios-lista}">Eliminar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+        <span class="nav-link text-white">
+            Usuario: <span sec:authentication="name"></span> |
+            Perfil: <span sec:authentication="principal.authorities"></span>
+        </span>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto">
+                    <li sec:authorize="!isAuthenticated()" class="nav-item">
+                        <a class="nav-link" href="/login">Login</a>
+                    </li>
+
+                    <li sec:authorize="isAuthenticated()" class="nav-item">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-link nav-link text-white-50">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<div th:fragment="main-text"></div>
+<div th:fragment="footer">
+    <p class="center">&#169; Fixit</p>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

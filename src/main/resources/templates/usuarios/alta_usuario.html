@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<div class="container-fluid">
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+
+    <main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+
+    <form th:action="@{/usuarios/salvar-usuario}" th:object="${datos}" method="post">
+        <input type="hidden" th:field="*{useId}" />
+
+        <div class="row">
+            <div class="col-md-5">
+                <label for="useName" style="color: white;">Nombre</label>
+                <input type="text" class="form-control" id="useName"
+                       placeholder="Nombre de Usuario" th:field="*{useName}">
+            </div>
+
+            <div class="col-md-5">
+                <label for="useEmail" style="color: white;">Correo</label>
+                <input type="email" class="form-control" id="useEmail"
+                       placeholder="Correo del Usuario" th:field="*{useEmail}">
+            </div>
+
+            <div class="col-md-5">
+                <label for="usePasswd" style="color: white;">Clave</label>
+                <input type="password" class="form-control" id="usePasswd"
+                       placeholder="Clave del Usuario" th:field="*{usePasswd}">
+            </div>
+
+            <div class="col-md-5">
+                <label for="role" style="color: white;">Rol</label>
+                <select class="form-control" id="role" th:field="*{role.usrId}">
+                    <option value="">Seleccione un rol</option>
+                    <option value="1">ADMIN</option>
+                    <option value="2">USER</option>
+                    <option value="3">CALLCENTER</option>
+                    <option value="4">ALMACEN</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <br/>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</main>
+</div>
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+<script th:replace="~{plantillas/plantilla::paginaScripts}"></script>
+<script th:replace="~{usuarios/js/autocompletar::jsusuario}"></script>
+</body>
+</html>

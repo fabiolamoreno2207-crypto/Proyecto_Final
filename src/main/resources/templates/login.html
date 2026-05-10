@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Proyecto Fabiola</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="text-center mt-3">
+    <img th:src="@{/images/empresalogo.jpg}" height="150" width="300" alt="Logo Empresa">
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow bg-verde-claro">
+                <div class="card-header text-center bg-fondo-verde text-white">
+                    <h4>Bienvenido</h4>
+                </div>
+                <div class="card-body">
+
+                    <!-- Mensaje de error o éxito -->
+                    <div th:if="${session.msg}" class="alert alert-info text-center" role="alert">
+                        <span th:text="${session.msg}"></span>
+                    </div>
+
+                    <!-- Formulario de login -->
+                    <form th:action="@{/token}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Email</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-fondo-verde w-75">Ingresar</button>
+                        </div>
+                    </form>
+
+
+                    <div class="text-center mt-3">
+                        <a th:href="@{/register}">¿No tienes cuenta? Regístrate aquí</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

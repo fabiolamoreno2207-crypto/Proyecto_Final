@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="paginador">
+    <ul class="pagination justify-content-center">
+
+        <!-- Primera -->
+        <li class="page-item" th:classappend="${page.first} ? 'disabled'">
+            <a class="page-link" th:href="@{${page.url}(page=0)}">Primera</a>
+        </li>
+
+        <!-- Anterior -->
+        <li class="page-item" th:classappend="${not page.hasPrevious} ? 'disabled'">
+            <a class="page-link" th:href="@{${page.url}(page=${page.paginaActual - 2})}">Anterior</a>
+        </li>
+
+        <!-- Números -->
+        <li class="page-item" th:each="item : ${page.paginas}"
+            th:classappend="${item.actual} ? 'active'">
+            <a class="page-link" th:href="@{${page.url}(page=${item.numero - 1})}"
+               th:text="${item.numero}"></a>
+        </li>
+
+        <!-- Siguiente -->
+        <li class="page-item" th:classappend="${not page.hasNext} ? 'disabled'">
+            <a class="page-link" th:href="@{${page.url}(page=${page.paginaActual})}">Siguiente</a>
+        </li>
+
+        <!-- Última -->
+        <li class="page-item" th:classappend="${page.last} ? 'disabled'">
+            <a class="page-link" th:href="@{${page.url}(page=${page.totalPaginas - 1})}">Última</a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

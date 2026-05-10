@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Exitoso</title>
+    <!-- Bootstrap local -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg text-center p-4" style="max-width: 500px; width: 100%;">
+        <div class="card-body">
+            <!-- Logo -->
+            <div class="mb-4">
+                <img th:src="@{/images/empresalogo.jpg}" alt="Logo Empresa" height="100">
+            </div>
+
+            <h3 class="text-success mb-3">¡Registro exitoso!</h3>
+            <p class="lead">Tu cuenta ha sido creada correctamente.</p>
+
+            <a th:href="@{/login}" class="btn btn-primary mt-3 w-100">
+                Ir a la página de inicio de sesión
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS local -->

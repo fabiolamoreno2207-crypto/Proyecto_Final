@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+
+    <!-- Formulario de fechas -->
+    <div class="row">
+        <div class="col-auto">
+            <form class="row g-1" th:action="@{/agregar-parte/recibir-fechas}" method="post">
+                <div class="col-auto form-floating">
+                    <input type="date" class="form-control" id="fechauno"
+                           name="fechauno"
+                           th:value="${fechauno}"
+                           placeholder="Fecha inicial" required>
+                    <label for="fechauno">Fecha Inicial</label>
+                </div>
+                <div class="col-auto form-floating">
+                    <input type="date" class="form-control" id="fechados"
+                           name="fechados"
+                           th:value="${fechados}"
+                           placeholder="Fecha final" required>
+                    <label for="fechados">Fecha Final</label>
+                </div>
+                <div class="col-auto form-floating">
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lista de productos con partes -->
+    <div th:if="${lista!=null}" class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <div th:each="p : ${lista}" class="card">
+            <div class="card-header">
+                <h3 th:text="'Producto: ' + ${p.productoNombre} + ' Fecha: ' + ${p.fecha}"></h3>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li th:each="parte : ${p.partes}" class="list-group-item">
+                    <h4 th:text="'Parte: ' + ${parte.descripcion}"></h4>
+                    <h4 th:text="'SKU: ' + ${parte.sku}"></h4>
+                    <h4 th:text="'Ubicación: ' + ${parte.ubicacion}"></h4>
+                    <h4 th:text="'Stock: ' + ${parte.stock}"></h4>
+                </li>
+            </ul>
+        </div>
+        <nav th:replace="~{plantillas/pag-nav::paginador}"/>
+    </div>
+</main>
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+</body>
+</html>

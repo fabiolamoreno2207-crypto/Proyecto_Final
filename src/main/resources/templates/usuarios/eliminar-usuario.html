@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<div class="container-flruid">
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+
+    <main class="container text-center col-md-10 p-4 shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+        <h1 class="card-header"><strong><p th:text="${contenido}"></p></strong></h1>
+        <div class="card-body">
+            <div class="card-body">
+                <!-- Formulario de búsqueda -->
+                <form th:action="@{/usuarios/buscar-usuario-tabla-eliminar}" th:object="${usuario}" method="post">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label for="dato" style="color: white;">Nombre o Correo</label>
+                                <input type="text" class="form-control" id="dato"
+                                       placeholder="Nombre o Correo" required="required"
+                                       th:field="*{useName}">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <br/>
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                        </div>
+                    </div>
+                    <input type="hidden" th:field="*{useId}"/>
+                </form>
+
+                <!-- Formulario de eliminación -->
+                <span th:if="${datos!=null}" class="d-block p-2 text-bg-dark">Datos encontrados</span>
+                <form th:if="${datos!=null}" th:action="@{/usuarios/eliminar-usuario}" th:object="${datos}" method="post">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label for="useName" style="color: white;">Nombre</label>
+                                <input type="text" class="form-control" id="useName"
+                                       placeholder="Nombre de Usuario" readonly
+                                       th:field="*{useName}">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label for="useEmail" style="color: white;">Correo</label>
+                                <input type="email" class="form-control" id="useEmail"
+                                       placeholder="Correo del Usuario" readonly
+                                       th:field="*{useEmail}">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label for="usePasswd" style="color: white;">Contraseña</label>
+                                <input type="text" class="form-control" id="usePasswd"
+                                       placeholder="Contraseña" readonly
+                                       th:field="*{usePasswd}">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label for="role" style="color: white;">Rol</label>
+                                <input type="text" class="form-control" id="role"
+                                       placeholder="Rol" readonly
+                                       th:field="*{role.usrRoleName}">
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" th:field="*{useId}"/>
+                    <div class="col-md-3">
+                        <br/>
+                        <button type="submit" class="btn btn-primary">Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+<script th:replace="~{plantillas/plantilla::paginaScripts}"></script>
+<script th:replace="~{usuarios/js/autocompletar::jsusuario}"></script>
+</body>

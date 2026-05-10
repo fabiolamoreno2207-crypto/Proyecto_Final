@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+<main class="container text-center shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1 th:text="${contenido}"></h1>
+    <div th:replace="~{plantillas/plantilla :: alerts}"></div>
+
+    <!-- Buscar cliente -->
+    <div class="card-body">
+        <form id="form_1" th:object="${ticket}" th:action="@{/agregar-ticket/buscar-cliente-tabla-registro}" method="post">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label for="nombreCliente" style="color: white;">Nombre o Correo</label>
+                        <input type="text" class="form-control" id="nombreCliente"
+                               th:field="*{nombreCliente}" placeholder="Nombre de Cliente" required="required"/>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <br/>
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </div>
+            <input type="hidden" th:field="*{id_cliente}" id="idCliente"/>
+        </form>
+        <span th:if="${datos!=null}" class="d-block p-2 text-bg-dark">Registrar Ticket</span>
+    </div>
+
+    <!-- Agregar producto al ticket -->
+    <div class="card-body" th:if="${datos!=null}">
+        <label th:text="${ticket.nombreCliente + ' - Productos en el ticket: ' + ticket.listaCompra.size()}"></label>
+
+        <div class="container mt-4">
+            <form id="form_2" th:object="${ticket}" th:action="@{/agregar-ticket/buscar-producto-tabla-registro}" method="post">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label for="nombre_2" style="color: white;">Nombre del producto</label>
+                            <input type="text" class="form-control" id="nombre_2"
+                                   th:field="*{productoDTO.nombre}" placeholder="Nombre del producto" required="required"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <br/>
+                        <button type="submit" class="btn btn-primary">Agregar</button>
+                    </div>
+                    <div class="col-md-3">
+                        <a th:href="@{/agregar-ticket/cerrar-ticket}" class="btn btn-success">
+                            Cerrar Ticket <i class="bi bi-cart-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                <input type="hidden" th:field="*{productoDTO.id_producto}" id="idProducto"/>
+            </form>
+        </div>
+
+        <!-- Tabla de productos -->
+        <div th:if="${!ticket.listaCompra.isEmpty()}" class="container mt-4">
+            <div class="table-responsive" style="max-height:200px; overflow-y:auto;">
+                <table class="table table-striped table-hover table-sm">
+                    <thead class="table-dark table-bordered">
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">SKU</th>
+                        <th scope="col">Serie</th>
+                        <th scope="col">Ubicación</th>
+                        <th scope="col">Operaciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="prod: ${ticket.listaCompra}">
+                        <td th:text="${prod.nombre}"></td>
+                        <td th:text="${prod.sku}"></td>
+                        <td th:text="${prod.serie}"></td>
+                        <td th:text="${prod.ubicacion}"></td>
+                        <td>
+                            <a th:href="@{/agregar-ticket/eliminar-producto/{id}(id=${prod.id_producto})}"
+                               class="btn btn-danger">Eliminar <i class="bi bi-trash-fill"></i></a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{plantillas/plantilla::footer}"></footer>
+<script th:replace="~{plantillas/plantilla::paginaScripts}"></script>
+<script th:replace="~{tickets/js/autocompletar::jscliente}"></script>
+<script th:replace="~{tickets/js/autocompletarp::producto}"></script>
+</body>
+</html>

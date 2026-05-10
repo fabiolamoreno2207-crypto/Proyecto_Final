@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        @page { size: letter; margin: 2cm; }
+        body { font-family: 'Helvetica', sans-serif; color: #333; }
+        .header-table { width: 100%; margin-bottom: 20px; }
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th { background-color: #A7DAFF; padding: 8px; border: 1px solid #ccc; }
+        .data-table td { padding: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+<h2>Reporte General del Sistema</h2>
+<p th:text="'Fecha de generación: ' + ${#dates.format(#dates.createNow(), 'dd/MM/yyyy HH:mm')}"></p>
+
+<table class="data-table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre/Referencia</th>
+        <th>Información Extra</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Esta es la lógica 'instanceof' pero en Thymeleaf -->
+    <tr th:each="obj : ${datos}">
+
+        <!-- Caso Cliente -->
+        <th:block th:if="${tipoReporte == 'clientes'}">
+            <td th:text="${obj.id_cliente}"></td>
+            <td th:text="${obj.nombre}"></td>
+            <td th:text="${obj.email}"></td>
+        </th:block>
+
+        <!-- Caso Producto -->
+        <th:block th:if="${tipoReporte == 'productos'}">
+            <td th:text="${obj.id_producto}"></td>
+            <td th:text="${obj.nombre}"></td>
+            <td th:text="${obj.sku}"></td>
+        </th:block>
+
+        <!-- Caso Parte -->
+        <th:block th:if="${tipoReporte == 'partes'}">
+            <td th:text="${obj.id_parte}"></td>
+            <td th:text="${obj.sku}"></td>
+            <td th:text="${obj.descripcion}"></td>
+        </th:block>
+
+        <!-- Caso Ticket -->
+        <th:block th:if="${tipoReporte == 'tickets'}">
+            <td th:text="${obj.id_ticket}"></td>
+            <td>Ticket de Servicio</td>
+            <td>-</td>
+        </th:block>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

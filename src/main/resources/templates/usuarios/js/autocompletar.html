@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="es">
+<body>
+<script type="text/javascript" th:fragment="jsusuario">
+        $(document).ready(function(){
+        $("#nombre").autocomplete({
+            source: function(request,response){
+              $.ajax({
+                    url:"/usuarios/buscar-usuario-nombre/"+request.term,
+                    dataType:"json",
+                    data:{
+                        term: request.term
+                    },
+                    success: function(data){
+                        response($.map(data,function(item){
+                            return{
+                                 value:item.id_usuario,
+                                 label:item.nombre,
+                            };
+                        }));
+                    },
+              });
+            },
+            select: function(event,ui){
+               $("#nombre").val(ui.item.label);
+               $("#idUsuario").val(ui.item.value);
+               return false;
+            }
+        });
+    }
+    );
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{plantillas/plantilla :: head}"></head>
+<body>
+<header th:replace="~{plantillas/plantilla :: header}"></header>
+
+<main class="container shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+    <h1>Reportes</h1>
+
+    <form th:action="@{/reportes/pdf}" method="get" target="_blank">
+        <div class="form-group">
+            <label for="tipo">Selecciona el tipo de reporte:</label>
+            <select id="tipo" name="tipo" class="form-control">
+                <option value="productos">Productos</option>
+                <option value="partes">Partes</option>
+                <option value="clientes">Clientes</option>
+            </select>
+        </div>
+        <br/>
+        <button type="submit" class="btn btn-primary">Generar reporte</button>
+    </form>
+
+</main>
+
+<footer th:replace="~{plantillas/plantilla :: footer}"></footer>
+<script th:replace="~{plantillas/plantilla :: paginaScripts}"></script>
+</body>
+</html>
