@@ -150,3 +150,43 @@ El proyecto sigue una **arquitectura en capas** estándar:
 - **OpenPDF** - Generación de PDFs
 - **Spring Mail** - Envío de correos
 
+
+## Flujo de utilización del proyecto (Manual de uso)
+**Inicio de sesión
+    -El usuario accede a la ruta /login.
+    -Ingresa sus credenciales (usuario y contraseña).
+    -El sistema valida con Spring Security + JWT y redirige al menú principal según su rol.
+
+**Menú principal
+Desde aquí se puede navegar a los módulos:
+-Clientes
+-Usuarios 
+-Productos 
+-Tickets 
+-Reportes
+
+**Gestión de Clientes
+Menú → Clientes → Lista de clientes.
+Se pueden crear, modificar, eliminar registros.
+Opción de generar reporte PDF desde /clientes/clientes-pdf.
+
+**Gestión de Usuarios
+Menú → Usuarios → Lista de usuarios.
+Se pueden crear, modificar, eliminar usuarios.
+Opción de generar reporte PDF desde /usuarios/usuarios-pdf.
+
+**Gestión de Productos y Partes
+Menú → Productos/Partes → Alta producto/parte.
+Se pueden administrar inventarios y asociarlos a tickets de servicio.
+
+**Gestión de Tickets
+Menú → Tickets → Alta ticket.
+Se registra un ticket asociado a un cliente y producto.
+Se puede consultar el estado del ticket y actualizarlo.
+
+**Reportes centralizados
+Menú → Reportes.
+Seleccionar tipo de reporte (Usuarios o Clientes).
+El sistema genera el reporte correspondiente y lo abre en el navegador.
+
+
