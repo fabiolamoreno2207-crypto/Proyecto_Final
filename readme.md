@@ -2,6 +2,18 @@
 
 **UNAM - Spring Security**
 
+Fabiola Moreno Cruz
+
+Proyecto como aplicación Spring Boot enfocada en seguridad
+Nombre del sistema: Siatema para el control de tickets para un Centro de Servicio
+
+La aplicación web es un sistema para llevar un control de los tickets de servicio que se generan 
+cuando un cliente solicita una reparación de sus productos en un centro de reparaciones 
+(en este caso los productos son bocinas).
+La aplicación incluye un control del inventario de refacciones o productos de reemplazo utilizados
+en los servicios. El sistema permite registrar, administrar y dar seguimiento a cada solicitud, 
+vinculando clientes, productos y refacciones utilizadas en el proceso de reparación.
+
 ## 📁 Estructura de Carpetas
 
 ```
@@ -59,6 +71,11 @@ Proyecto_Final/
 
 
 ```
+## Descripción de Módulos Clave:
+
+auth/ - Módulo de autenticación con controladores, servicios y repositorios
+security/ - Configuración de Spring Security y manejo de JWT
+system/ - Lógica de negocio para gestión de productos y órdenes
 
 ## 📦 Descripción de Módulos
 
